@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Обратная связь</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+    <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="cycloid.html">Циклоида</a></li>
+        <li><a href="log_spiral.html">Логарифмическая спираль</a></li>
+        <li><a href="cardioid.html">Кардиоида</a></li>
+        <li><a href="lemniscate.html">Лемниската</a></li>
+        <li><a href="koch.html">Кривая Коха</a></li>
+        <li><a href="table.html">Таблица</a></li>
+        <li><a href="contact.html" class="active">Контакты</a></li>
+        <li><a href="cycloid.html#media">Галерея циклойды</a></li>
+        <li><a href="dom_task.html">DOM задачи</a></li>
+    </ul>
+</nav>
+
+<h1>Стать редактором сайта</h1>
+<p>Если у вас есть собственные идеи по улучшению сайта мы будем рады их получить. Заполните форму ниже — и мы обязательно свяжемся с вами.</p>
+
+
+
+<form action="https://httpbin.org/post" method="post">
+    <p>Фамилия: <input type="text" name="last_name" required></p>
+    <p>Имя: <input type="text" name="first_name" required></p>
+    <p>Группа: <input type="text" name="group"></p>
+    <p>Телефон: <input type="tel" name="phone"></p>
+    <p>E‑mail: <input type="email" name="email"></p>
+    <p>Дата отправки: <input type="date" name="date"></p>
+
+    <input type="hidden" name="page_id" value="contact">
+
+    <p>
+        <input type="reset" value="Очистить">
+        <input type="submit" value="Отправить">
+    </p>
+</form>
+<h1>Предложите свою кривую!</h1>
+<form action="https://httpbin.org/post" method="post">
+    <!-- Текстовое поле: название кривой -->
+    <p>Название кривой: <input type="text" name="curve_name" placeholder="Например, спираль Ферма" required></p>
+
+    <!-- Числовое поле: количество параметров или лепестков -->
+    <p>Количество параметров/лепестков: <input type="number" name="params" min="1" max="10" value="1"></p>
+
+    <!-- Радио-кнопки: категория кривой -->
+    <p>Категория кривой:</p>
+    <p>
+        <label><input type="radio" name="category" value="циклоиды" checked> Циклоиды</label><br>
+        <label><input type="radio" name="category" value="спирали"> Спирали</label><br>
+        <label><input type="radio" name="category" value="фракталы"> Фракталы</label><br>
+        <label><input type="radio" name="category" value="другое"> Другое</label>
+    </p>
+
+    <!-- Флажки: что вы готовы предоставить -->
+    <p>Что вы готовы предоставить:</p>
+    <p>
+        <label><input type="checkbox" name="materials" value="описание" checked> Текстовое описание</label><br>
+        <label><input type="checkbox" name="materials" value="график"> График</label><br>
+        <label><input type="checkbox" name="materials" value="код"> Код построения</label>
+    </p>
+
+    <!-- Поле даты: когда было придумано или когда хотите получить ответ -->
+    <p>Дата отправки/придумывания: <input type="date" name="discovery_date"></p>
+
+    <!-- Поле пароля: секретный код доступа (символическое требование) -->
+    <p>Код подтверждения (пароль): <input type="password" name="secret_code" value="1234"></p>
+
+    <!-- Скрытое поле: передаёт ID страницы -->
+    <input type="hidden" name="page_id" value="propose_curve">
+
+    <!-- Кнопки отправки и сброса -->
+    <p>
+        <input type="reset" value="Очистить форму">
+        <input type="submit" value="Отправить предложение">
+    </p>
+</form>
+
+</body>
+</html>

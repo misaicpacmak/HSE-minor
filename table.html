@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Таблица занимательных кривых</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Дополнительные стили для таблицы */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: left;
+        }
+        thead th {
+            background-color: #006699;
+            color: #fff;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="cycloid.html">Циклоида</a></li>
+        <li><a href="log_spiral.html">Логарифмическая спираль</a></li>
+        <li><a href="cardioid.html">Кардиоида</a></li>
+        <li><a href="lemniscate.html">Лемниската</a></li>
+        <li><a href="koch.html">Кривая Коха</a></li>
+        <li><a href="table.html" class="active">Таблица</a></li>
+        <li><a href="contact.html">Контакты</a></li>
+        <li><a href="cycloid.html#media">Галерея циклойды</a></li>
+        <li><a href="dom_task.html">DOM задачи</a></li>
+    </ul>
+</nav>
+
+
+<h1>Краткая таблица занимательных кривых</h1>
+<table>
+    <thead>
+        <tr>
+            <th rowspan="2">Изображение</th>
+            <th rowspan="2">Кривая</th>
+            <th colspan="2">Информация</th>
+        </tr>
+        <tr>
+            <th>Уравнение</th>
+            <th>Особенности</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><img src="images/cycloid_banner.gif" width="60" alt="Миниатюра циклойды"></td>
+            <td><a href="cycloid.html">Циклоида</a></td>
+            <td>x = r(t − sin t), y = r(1 − cos t)</td>
+            <td>Путь точки на катящемся круге; кривые равного времени спуска</td>
+        </tr>
+        <tr>
+            <td><img src="images/log_spiral_banner.gif.gif" width="60" alt="Логарифмическая спираль"></td>
+            <td><a href="log_spiral.html">Логарифмическая спираль</a></td>
+            <td>r = a·e<sup>bθ</sup></td>
+            <td>Постоянный угол между касательной и радиус‑вектором, самоподобие</td>
+        </tr>
+        <tr>
+            <td><img src="images/cardioid_banner.gif" width="60" alt="Кардиоида"></td>
+            <td><a href="cardioid.html">Кардиоида</a></td>
+            <td>r = 2a(1 − cos φ)</td>
+            <td>Напоминает сердце; частный случай улитки Паскаля; имеет один касп</td>
+        </tr>
+        <tr>
+            <td><img src="images/lemniscate_banner.jpg" width="60" alt="Лемниската Бернулли"></td>
+            <td><a href="lemniscate.html">Лемниската</a></td>
+            <td>(x² + y²)² = 2c²(x² − y²)</td>
+            <td>Похожа на «восьмёрку»; произведение расстояний до фокусов постоянно</td>
+        </tr>
+        <tr>
+            <td><img src="images/koch_banner.gif" width="60" alt="Кривая Коха"></td>
+            <td><a href="koch.html">Кривая Коха</a></td>
+            <td>фрактал, строится итеративно</td>
+            <td>Нигде не дифференцируема; бесконечная длина; конечная площадь</td>
+        </tr>
+        <tr>
+            <td colspan="4" style="background-image: url('images/table_background.png'); background-size: cover; color: black;">
+                Это все таблицы на сегодня. 
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

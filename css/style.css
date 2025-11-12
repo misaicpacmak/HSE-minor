@@ -1,0 +1,68 @@
+/* Общие стили для всего сайта */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    line-height: 1.4;
+}
+
+/* Навигационное меню */
+nav ul {
+    list-style: none;      /* убираем маркеры */
+    margin: 0;
+    padding: 0;
+    background-color: #333; /* цвет фона меню */
+    overflow: hidden;      /* чтобы элементы выстраивались в строку */
+}
+
+nav li {
+    float: left;           /* размещаем пункты меню горизонтально */
+}
+
+nav li a {
+    display: block;
+    color: #ffffff;        /* цвет текста */
+    text-align: center;
+    padding: 10px 16px;
+    text-decoration: none; /* убираем подчёркивание */
+}
+
+nav li a:hover {
+    background-color: #555; /* цвет при наведении */
+}
+
+nav li a.active {
+    background-color: #006699; /* выделяем активную страницу */
+}
+
+h1 {
+    margin: 20px;
+}
+
+p {
+    margin: 20px;
+}
+
+.hero {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.section-nav {
+    margin: 20px 0;
+    text-align: center;
+}
+.section-nav a {
+    display: inline-block;
+    margin: 5px;
+    padding: 8px 16px;
+    background-color: #006699;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+}
+.section-nav a:hover {
+    background-color: #004d80;
+}
+

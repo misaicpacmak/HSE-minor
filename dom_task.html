@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM и JS задания</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Простое оформление паспорта */
+        table.passport {
+            border-collapse: collapse;
+            width: 650px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .passport td, .passport th {
+            border: 1px solid #000;
+            padding: 4px;
+            vertical-align: top;
+        }
+        .passport .photo {
+            width: 150px;
+            height: 200px;
+            object-fit: cover;
+        }
+        /* Поле вывода результата задачи */
+        #sign {
+            width: 260px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Навигация по всему сайту, включая ссылку на таблицу и эту страницу -->
+<nav>
+    <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="cycloid.html">Циклоида</a></li>
+        <li><a href="log_spiral.html">Логарифмическая спираль</a></li>
+        <li><a href="cardioid.html">Кардиоида</a></li>
+        <li><a href="lemniscate.html">Лемниската</a></li>
+        <li><a href="koch.html">Кривая Коха</a></li>
+        <li><a href="table.html">Таблица</a></li>
+        <li><a href="contact.html">Контакты</a></li>
+        <li><a href="dom_task.html" class="active">DOM задачи</a></li>
+    </ul>
+</nav>
+
+<!-- Внутренняя навигация этой страницы -->
+<div class="section-nav">
+    <a href="#passport">Паспорт</a>
+    <a href="#update">Изменение данных</a>
+    <a href="#task">Алгоритмическая задача</a>
+</div>
+
+<!-- Раздел: Паспорт -->
+<section id="passport">
+    <h2>Паспорт</h2>
+    <!-- Таблица-оформление паспорта -->
+    <table class="passport">
+        <tr>
+            <th colspan="3">РОССИЙСКАЯ ФЕДЕРАЦИЯ</th>
+        </tr>
+        <tr>
+            <td rowspan="2" style="width: 200px;">
+                Паспорт выдан: УМВД России по Хабаровскому краю<br>
+                Дата выдачи: 17.12.2004<br>
+                Код подразделения: 123-456<br>
+                <img src="images/seal.png" alt="Печать" width="70"><br>
+                Личный код<br>
+                Личная подпись
+            </td>
+            <td colspan="2" style="text-align: center;">11 04 000000</td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <strong>Данные владельца</strong><br>
+                Фамилия: <span id="lastName">Король</span><br>
+                Имя: <span id="firstName">Алексей</span><br>
+                Отчество: <span id="middleName">Сергеевич</span><br>
+                Пол: муж.<br>
+                Дата рождения: <span id="birthYear">12.07.2006</span>
+                Место рождения: г. Комсомольск-на-Амуре
+            </td>
+        </tr>
+        <tr>
+            <td rowspan="1">
+                <img src="images/passport_photo.jpg" alt="Фото" class="photo">
+            </td>
+            <td colspan="2" style="text-align: center;">&nbsp;</td>
+        </tr>
+    </table>
+</section>
+
+<!-- Раздел: Изменение данных -->
+<section id="update">
+    <h2>Изменение данных</h2>
+    <p>Нажмите кнопку, чтобы заменить кириллические фамилию, имя и отчество на латиницу.</p>
+    <button type="button" onclick="changeToLatin()">Изменить кириллицу на латиницу</button>
+</section>
+
+<h2>Скриншот вывода в консоль</h2>
+<img src="images/passport_console.png" alt="Результат чтения DOM из консоли" width="600">
+
+
+<!-- Раздел: Алгоритмическая задача -->
+<section id="task">
+    <h2>Алгоритмическая задача</h2>
+    <p>Можно ли в квадратном зале площадью <em>S</em> поместить круглую сцену радиусом <em>R</em> так, чтобы от стены до сцены был проход не менее <em>K</em>? Введите значения и нажмите «Проверить».</p>
+    <form id="taskForm" action="https://httpbin.org/post" method="post">
+        <p>S (площадь зала, м²): <input type="number" name="S" id="S" min="0" step="0.1" required></p>
+        <p>R (радиус сцены, м): <input type="number" name="R" id="R" min="0" step="0.1" required></p>
+        <p>K (минимальный проход, м): <input type="number" name="K" id="K" min="0" step="0.1" required></p>
+        <p>Результат: <input type="text" id="sign" readonly value="Ещё не определено"></p>
+        <!-- скрытое поле для отправки результата на сервер -->
+        <input type="hidden" name="result" id="resultField" value="">
+        <p>
+            <button type="button" onclick="checkStage()">Проверить</button>
+            <!-- кнопка отправляет форму со всеми значениями на внешний сервер -->
+            <button type="submit">Отправить</button>
+        </p>
+    </form>
+</section>
+
+<script>
+// Функция для замены кириллицы на латиницу
+function changeToLatin() {
+    document.getElementById('lastName').innerText = 'Korol';
+    document.getElementById('firstName').innerText = 'Aleksey';
+    document.getElementById('middleName').innerText = 'Sergeevich';
+}
+
+// Проверяем, можно ли разместить сцену
+function checkStage() {
+    const S = parseFloat(document.getElementById('S').value);
+    const R = parseFloat(document.getElementById('R').value);
+    const K = parseFloat(document.getElementById('K').value);
+
+    // Сторона квадратного зала
+    const L = Math.sqrt(S);
+    // Условие: сторона зала >= диаметр сцены + два прохода
+    const possible = (L >= 2 * R + 2 * K);
+
+    const res = possible
+        ? 'Да, разместить сцену можно'
+        : 'Нет, разместить сцену нельзя';
+
+    document.getElementById('sign').value = res;
+    document.getElementById('resultField').value = res;
+}
+</script>
+
+</body>
+</html>
